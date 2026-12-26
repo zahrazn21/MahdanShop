@@ -14,7 +14,7 @@ export default function AuthLayout({
         border border-[#fdf5f9]
         shadow shadow-amber-50
         bg-none
-        md:bg-[url('/images/bglogin.png')]
+        md:bg-[url('/images/bglogin.webp')]
         md:bg-cover
         md:bg-center   
       "
@@ -83,7 +83,7 @@ export default function AuthLayout({
           </Link>
 
           <Image
-            src="/images/papillon.png"
+            src="/images/papillon.webp"
             alt="description"
             width={300}
             height={400}

@@ -177,7 +177,7 @@ function MegaMenu({
                 className="group flex w-28 flex-col items-center gap-2 text-center text-sm font-medium text-pink-900 hover:text-pink-600"
               >
                 <div className="transition-[rotate] duration-300 filter-[drop-shadow(2px_0_0_white)_drop-shadow(-2px_0_0_white)_drop-shadow(0_2px_0_white)_drop-shadow(0_-2px_0_white)] group-hover:rotate-12">
-                  <div className="grid size-28 place-items-center bg-pink-100 mask-[url(/images/hero1.png)] mask-contain mask-center mask-no-repeat">
+                  <div className="grid size-28 place-items-center bg-pink-100 mask-[url(/images/hero1.webp)] mask-contain mask-center mask-no-repeat">
                     {" "}
                     <Image
                       src={category.image}

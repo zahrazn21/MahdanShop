@@ -2,17 +2,17 @@ import Image from "next/image";
 import { Fragment, ReactNode } from "react";
 
 const steps = [
-  { src: "/images/item3.png", label: "لوازم تحریر", title: "۱. شروع روز با یادداشت‌های قشنگ 🌸" },
-  { src: "/images/item2.png", label: "آرایشی و مراقبت پوستی", title: "۲. روتین زیبایی و خوددوستی 💄" },
-  { src: "/images/item7.png", label: "اکسسوری", title: "۳. اکسسوری و جزئیات کیوت 🎀" },
-  { src: "/images/item4.png", label: "عروسک و هدیه", title: "۴. حس خوب و دوست‌های بغلی 🧸" },
+  { src: "/images/item3.webp", label: "لوازم تحریر", title: "۱. شروع روز با یادداشت‌های قشنگ 🌸" },
+  { src: "/images/item2.webp", label: "آرایشی و مراقبت پوستی", title: "۲. روتین زیبایی و خوددوستی 💄" },
+  { src: "/images/item7.webp", label: "اکسسوری", title: "۳. اکسسوری و جزئیات کیوت 🎀" },
+  { src: "/images/item4.webp", label: "عروسک و هدیه", title: "۴. حس خوب و دوست‌های بغلی 🧸" },
 ];
 
 const whiteBorder =
   "filter-[drop-shadow(3px_0_0_white)_drop-shadow(-3px_0_0_white)_drop-shadow(0_3px_0_white)_drop-shadow(0_-3px_0_white)]";
 
 const maskClass =
-  "object-cover bg-white mask-[url(/images/hero1.png)] mask-contain mask-center mask-no-repeat";
+  "object-cover bg-white mask-[url(/images/hero1.webp)] mask-contain mask-center mask-no-repeat";
 
 function Arrow({ toRight }: { toRight: boolean }) {
   return (
@@ -73,7 +73,7 @@ export default function MobileHero({ main }: { main: ReactNode }) {
 
       <div dir="rtl" className="mt-3 flex flex-col items-center font-black text-[#6b2d45]">
         <Image
-          src="/images/gift.png"
+          src="/images/gift.webp"
           alt="جعبه‌ی کادو"
           width={70}
           height={70}

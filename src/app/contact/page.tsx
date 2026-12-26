@@ -225,7 +225,7 @@ export default function ContactPage() {
         <div className="text-center mb-12 justify-items-center grid gap-6">
           <div className=" flex items-center justify-between gap-5">
             <Image
-              src="/images/love2.png"
+              src="/images/love2.webp"
               alt="فروشگاه مهدان"
               width={500}
               height={400}
@@ -235,7 +235,7 @@ export default function ContactPage() {
               تماس با ما
             </h2>
             <Image
-              src="/images/love2.png"
+              src="/images/love2.webp"
               alt="فروشگاه مهدان"
               width={500}
               height={400}
@@ -293,7 +293,7 @@ export default function ContactPage() {
               </h2>
               <div className="absolute -top-12 md:-top-10 left-[40%] md:left-[43%] w-15 h-15 md:w-20 md:h-20 bg-pink-100 border-2 border-[#ffeaf2] shadow-md shadow-pink-200 rounded-full flex items-center justify-center flex-shrink-0">
                 <Image
-                  src="/images/love2.png"
+                  src="/images/love2.webp"
                   alt="فروشگاه مهدان"
                   width={500}
                   height={400}
@@ -345,7 +345,7 @@ export default function ContactPage() {
 
       <div className=" grid justify-items-center mt-5">
         <Image
-          src="/images/post.png"
+          src="/images/post.webp"
           alt="فروشگاه مهدان"
           width={500}
           height={400}

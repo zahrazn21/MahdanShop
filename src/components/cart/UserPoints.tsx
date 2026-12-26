@@ -30,7 +30,7 @@ export default function UserPoints({
     <div
       className="bg-linear-to-r from-pink-200 to-pink-100 rounded-4xl p-6  shadow-lg"
       style={{
-        backgroundImage: "url('/images/bg_point3.png')",
+        backgroundImage: "url('/images/bg_point3.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}

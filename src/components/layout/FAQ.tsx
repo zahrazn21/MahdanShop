@@ -193,7 +193,7 @@ const FAQ = () => {
       <div className="mx-auto max-w-3xl">
         <div className="mb-8 text-center">
           <Image
-            src="/images/FAQ.png"
+            src="/images/FAQ.webp"
             alt=""
             width={420}
             height={420}

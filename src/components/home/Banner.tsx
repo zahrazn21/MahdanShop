@@ -12,7 +12,7 @@ export default function Banner() {
           <div className="relative">
             <div className="flex items-center justify-center gap-2 md:gap-4 mb-6 md:mb-10   border-dashed  ">
               <Image
-                src="/images/love.png"
+                src="/images/love.webp"
                 alt="test"
                 width={60}
                 height={60}
@@ -27,7 +27,7 @@ export default function Banner() {
                 </p>
               </div>
               <Image
-                src="/images/love.png"
+                src="/images/love.webp"
                 alt="test"
                 width={60}
                 height={60}

@@ -63,7 +63,7 @@ export default function Home() {
             className="flex items-center md:mx-4 md:text-xl text-[15px] sm:text-2xl font-bold"
           >
             <Image
-              src="/images/love.png"
+              src="/images/love.webp"
               alt="test"
               width={60}
               height={60}
@@ -82,7 +82,7 @@ export default function Home() {
             >
               <div className="flex items-center">
                 <Image
-                  src="/images/love.png"
+                  src="/images/love.webp"
                   alt="test"
                   width={60}
                   height={60}
@@ -103,7 +103,7 @@ export default function Home() {
           {/* offer */}
           {/* <div
             style={{
-              backgroundImage: "url('/images/offer.png')",
+              backgroundImage: "url('/images/offer.webp')",
               backgroundSize: "cover",
               backgroundPosition: "bottom center",
               backgroundRepeat: "no-repeat",
@@ -163,7 +163,7 @@ export default function Home() {
               className=" flex items-center md:mx-4 mx-4 md:text-xl text-[15px] sm:text-2xl font-bold "
             >
               <Image
-                src="/images/love.png"
+                src="/images/love.webp"
                 alt="test"
                 width={60}
                 height={60}

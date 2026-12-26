@@ -13,7 +13,7 @@ const w = (v: number) => `${(v / W) * 100}%`;
 
 const steps = [
   {
-    src: "/images/item3.png",
+    src: "/images/item3.webp",
     left: 620,
     top: 80,
     size: 228,
@@ -23,7 +23,7 @@ const steps = [
     titleY: 40,
   },
   {
-    src: "/images/item2.png",
+    src: "/images/item2.webp",
     left: 918,
     top: 55,
     size: 220,
@@ -33,7 +33,7 @@ const steps = [
     titleY: 14,
   },
   {
-    src: "/images/item7.png",
+    src: "/images/item7.webp",
     left: 935,
     top: 330,
     size: 232,
@@ -43,7 +43,7 @@ const steps = [
     titleY: 530,
   },
   {
-    src: "/images/item4.png",
+    src: "/images/item4.webp",
     left: 1180,
     top: 115,
     size: 285,
@@ -75,7 +75,7 @@ const whiteBorder =
   "filter-[drop-shadow(3px_0_0_white)_drop-shadow(-3px_0_0_white)_drop-shadow(0_3px_0_white)_drop-shadow(0_-3px_0_white)]";
 
 const shape =
-  "mask-[url(/images/hero1.png)] mask-contain mask-center mask-no-repeat";
+  "mask-[url(/images/hero1.webp)] mask-contain mask-center mask-no-repeat";
 
 const maskClass = `object-cover bg-white ${shape}`;
 
@@ -268,7 +268,7 @@ export default function HeroSection() {
 
       <CornerCloud className="left-0" />
       <CornerCloud className="right-0 -scale-x-100" />
-      <MobileHero main={<MainPhoto src="/images/Mahdan4.png" />} />
+      <MobileHero main={<MainPhoto src="/images/Mahdan4.webp" />} />
       <div className="@container relative mx-auto hidden aspect-1400/600 w-[min(100%,86rem)] md:block">
         {" "}
         <Roads />
@@ -276,7 +276,7 @@ export default function HeroSection() {
           className="group absolute aspect-square animate-float"
           style={{ left: x(104), top: y(50), width: w(485) }}
         >
-          <MainPhoto src="/images/Mahdan4.png" />
+          <MainPhoto src="/images/Mahdan4.webp" />
         </div>
         {steps.map(
           ({ src, left, top, size, label, title, titleX, titleY }, index) => (
@@ -342,7 +342,7 @@ export default function HeroSection() {
         >
           <Image
             alt="جعبه‌ی کادو"
-            src="/images/gift.png"
+            src="/images/gift.webp"
             width={70}
             height={70}
             className="animate-float w-[6.5cqw] h-auto rotate-6 leading-none"

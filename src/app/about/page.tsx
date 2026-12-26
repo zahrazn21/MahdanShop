@@ -13,25 +13,25 @@ export interface FeatureBox {
 export const featureBoxes: FeatureBox[] = [
   {
     id: 1,
-    image: "/images/icons/gift.png",
+    image: "/images/icons/gift.webp",
     title: "محصولات خاص و فانتزی",
     description: "انتخابی از بهترین و خاص‌ترین محصولات برای شما",
   },
   {
     id: 2,
-    image: "/images/icons/bag.png",
+    image: "/images/icons/bag.webp",
     title: "کیفیت بالا",
     description: "ما به کیفیت محصولات خود اهمیت زیادی می‌دهیم",
   },
   {
     id: 3,
-    image: "/images/icons/satisfaction.png",
+    image: "/images/icons/satisfaction.webp",
     title: "رضایت شما",
     description: "رضایت و لبخند شما، اولویت اصلی ماست",
   },
   {
     id: 4,
-    image: "/images/icons/car.png",
+    image: "/images/icons/car.webp",
     title: "ارسال سریع و مطمئن",
     description: "سفارش‌های شما در سریع‌ترین زمان ممکن ارسال می‌شود",
   },
@@ -51,7 +51,7 @@ export default function AboutPage() {
           <Image
             width={1800}
             height={600}
-            src="/images/bannerAbout.png"
+            src="/images/bannerAbout.webp"
             alt="درباره ما"
             className="object-cover brightness-50"
             priority
@@ -72,7 +72,7 @@ export default function AboutPage() {
           <div className="lg:w-full">
             <div className="relative overflow-hidden ">
               <Image
-                src="/images/about.png"
+                src="/images/about.webp"
                 alt="فروشگاه مهدان"
                 width={800}
                 height={700}
@@ -83,7 +83,7 @@ export default function AboutPage() {
           <div className="lg:w-2/3 text-center lg:text-right  justify-items-center grid gap-6 text-xl">
             <div className="flex items-center justify-between gap-5">
               <Image
-                src="/images/love2.png"
+                src="/images/love2.webp"
                 alt="فروشگاه مهدان"
                 width={500}
                 height={400}
@@ -93,7 +93,7 @@ export default function AboutPage() {
                 درباره ما
               </h2>
               <Image
-                src="/images/love2.png"
+                src="/images/love2.webp"
                 alt="فروشگاه مهدان"
                 width={500}
                 height={400}

@@ -120,7 +120,7 @@ export default function ProductSlider({
         <div dir="rtl" className="mb-5 flex items-center justify-between px-3">
           <div className="flex items-center">
             <Image
-              src="/images/love.png"
+              src="/images/love.webp"
               alt="test"
               width={60}
               height={60}

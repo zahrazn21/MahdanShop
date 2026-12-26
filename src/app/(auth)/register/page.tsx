@@ -114,7 +114,7 @@ export default function RegisterForm() {
           mb-4
         "/>
         <Image
-          src="/images/papillon.png"
+          src="/images/papillon.webp"
           alt="papillon"
           width={300}
           height={400}

@@ -7,21 +7,21 @@ import ShowProductButton from "./showProductButton";
 const banners = [
   {
     id: 1,
-    image: "/images/bannermobile6.png",
+    image: "/images/bannermobile6.webp",
     link: "/imported",
     alt: "بنر محصولات وارداتی",
     text: "از آرایش تا نوشتن؛ هر آنچه نیاز داری",
   },
   {
     id: 2,
-    image: "/images/bannermobile5.png",
+    image: "/images/bannermobile5.webp",
     link: "/iranian",
     alt: "بنر محصولات ایرانی",
     text: "خرید از ما یعنی وقتِ بیشتر برای خودت",
   },
   {
     id: 3,
-    image: "/images/bannermobile8.png",
+    image: "/images/bannermobile8.webp",
     link: "/categories",
     alt: "بنر دسته‌بندی محصولات",
     text: "شاپی برای تمام سلیقه‌ها",

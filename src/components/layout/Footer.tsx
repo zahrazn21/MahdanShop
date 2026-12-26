@@ -86,14 +86,14 @@ export default function Footer() {
 
       <div
         dir="rtl"
-        className="bg-white bg-[linear-gradient(to_bottom,white,transparent_7rem),url('/images/footer2.png')] bg-cover bg-bottom bg-no-repeat px-4 pt-4"
+        className="bg-white bg-[linear-gradient(to_bottom,white,transparent_7rem),url('/images/footer2.webp')] bg-cover bg-bottom bg-no-repeat px-4 pt-4"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 md:grid-cols-3 mt-5">
           <div className={cardClass}>
             <div className="mb-3 flex justify-center md:justify-start">
               <Link href="/" aria-label="صفحه اصلی مهدان شاپ">
                 <Image
-                  src="/images/logo2.png"
+                  src="/images/logo2.webp"
                   alt="لوگوی مهدان شاپ"
                   width={350}
                   height={350}

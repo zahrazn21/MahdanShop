@@ -300,7 +300,7 @@ export default function CartSummary({
         <div
           className="bg-white contrast-110 rounded-2xl p-4 shadow-sm shadow-pink-200 border border-white"
           style={{
-            backgroundImage: "url('/images/bg_point.png')",
+            backgroundImage: "url('/images/bg_point.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}

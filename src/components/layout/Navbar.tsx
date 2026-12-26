@@ -233,7 +233,7 @@ export default function Navbar() {
             className="hidden shrink-0 transition duration-300 hover:-rotate-6 md:block"
           >
             <Image
-              src="/images/logo-girl2.png"
+              src="/images/logo-girl2.webp"
               alt="Mahdan Shop"
               width={400}
               height={300}
@@ -254,7 +254,7 @@ export default function Navbar() {
             <div className="flex items-center justify-between">
               <Link href="/" className="flex items-center gap-1">
                 <Image
-                  src="/images/logo-girl2.png"
+                  src="/images/logo-girl2.webp"
                   alt=""
                   width={300}
                   height={400}
