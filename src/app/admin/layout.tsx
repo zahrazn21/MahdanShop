@@ -38,7 +38,7 @@ export default async function AdminLayout({
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-gray-100 lg:flex"
+      className="min-h-screen bg-gray-100 lg:flex mt-10"
     >
       <AdminSidebar />
       <div className="min-h-screen min-w-0 flex-1">

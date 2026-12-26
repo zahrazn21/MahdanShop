@@ -144,7 +144,7 @@ export default function AdminSidebar() {
           fixed
           right-0
           top-0
-          z-50
+          z-30
           flex
           h-screen
           flex-col
@@ -161,7 +161,7 @@ export default function AdminSidebar() {
           ${mobileOpen ? "translate-x-0" : "translate-x-full"}
 
           lg:sticky
-          lg:top-0
+          lg:top-20
           lg:h-screen
           lg:translate-x-0
           lg:shadow-sm
