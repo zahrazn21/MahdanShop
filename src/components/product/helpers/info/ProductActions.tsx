@@ -2,7 +2,6 @@
 
 import { Heart, ShoppingBag } from "lucide-react";
 
-
 import type { Product } from "@/src/shared/types/product";
 import type { ProductVariant } from "@/src/shared/types/product";
 import { useProductFavorite } from "@/src/shared/hooks/product/useProductFavorite";
@@ -14,7 +13,7 @@ interface ProductActionsProps {
   canPurchase: boolean;
   isAdding: boolean;
   handleAddToCart: (variantId?: string) => void;
-  initialFavorited: boolean;
+  initialFavorited?: boolean;
 }
 
 export function ProductActions({
@@ -26,14 +25,11 @@ export function ProductActions({
   handleAddToCart,
   initialFavorited,
 }: ProductActionsProps) {
-  const {
-    favorited,
-    isTogglingFavorite,
-    handleToggleFavorite,
-  } = useProductFavorite({
-    productId: product.id,
-    initialFavorited,
-  });
+  const { favorited, isTogglingFavorite, handleToggleFavorite } =
+    useProductFavorite({
+      productId: product.id,
+      initialFavorited,
+    });
 
   return (
     <div className="space-y-3">
@@ -51,9 +47,7 @@ export function ProductActions({
         ) : canPurchase ? (
           <>
             <ShoppingBag className="h-5 w-5 transition-transform group-hover:scale-110" />
-            {isPreOrder
-              ? "ثبت پیش‌سفارش"
-              : "افزودن به سبد خرید"}
+            {isPreOrder ? "ثبت پیش‌سفارش" : "افزودن به سبد خرید"}
           </>
         ) : (
           <>
@@ -80,9 +74,7 @@ export function ProductActions({
           }`}
         />
 
-        {favorited
-          ? "در لیست علاقه‌مندی‌هاست"
-          : "افزودن به علاقه‌مندی‌ها"}
+        {favorited ? "در لیست علاقه‌مندی‌هاست" : "افزودن به علاقه‌مندی‌ها"}
       </button>
     </div>
   );

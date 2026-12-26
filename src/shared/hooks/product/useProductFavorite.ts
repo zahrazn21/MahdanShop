@@ -1,21 +1,32 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import { useFavorites } from "./FavoritesContext";
 
 interface UseProductFavoriteParams {
   productId: string;
+  initialFavorited?: boolean;
 }
 
-export function useProductFavorite({ productId }: UseProductFavoriteParams) {
+export function useProductFavorite({
+  productId,
+  initialFavorited = false,
+}: UseProductFavoriteParams) {
   const { isFavorite, setFavorite } = useFavorites();
   const [isTogglingFavorite, setIsTogglingFavorite] = useState(false);
+
+  useEffect(() => {
+    setFavorite(productId, initialFavorited);
+  }, [productId, initialFavorited, setFavorite]);
 
   const favorited = isFavorite(productId);
 
   const handleToggleFavorite = async () => {
+    if (isTogglingFavorite) return;
+
     const previous = favorited;
 
-    setFavorite(productId, !previous);
     setIsTogglingFavorite(true);
+    setFavorite(productId, !previous);
 
     try {
       const response = await fetch("/api/favorites", {
