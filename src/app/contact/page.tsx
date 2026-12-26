@@ -5,14 +5,14 @@ import Image from "next/image";
 import {
   Phone,
   Mail,
-  MapPin,
-  Clock,
   Send,
   CheckCircle,
-  SendIcon,
   Camera,
-  Heart,
+  MessageCircle,
+  UserRound,
+  Instagram,
 } from "lucide-react";
+import TelegramIcon from "@/src/components/ui/TelegramIcon";
 
 export interface ContactField {
   name: string;
@@ -68,52 +68,65 @@ const contactInfo = [
   {
     id: 1,
     icon: Phone,
-    title: "تلفن پشتیبانی",
-    value: "021-1234-5678",
-    subtitle: "شنبه تا پنجشنبه ۹ الی ۱۸",
+    title: "شماره تماس",
+    value: "09367237880",
+    subtitle: null,
     valueDir: "ltr" as const,
+    link: "tel:+989367237880",
   },
   {
     id: 2,
     icon: Mail,
     title: "ایمیل",
-    value: "info@mahdanshop.com",
-    subtitle: "۲۴ ساعته",
+    value: "mahdanshop@gmail.com",
+    subtitle: null,
     valueDir: "ltr" as const,
+    link: "mailto:mahdanshop@gmail.com",
   },
   {
     id: 3,
-    icon: MapPin,
-    title: "آدرس",
-    value: "تهران، خیابان ولیعصر، پلاک ۱۲۳، طبقه ۲",
-    subtitle: null,
-    valueDir: "rtl" as const,
+    icon: TelegramIcon,
+    title: "تلگرام",
+    value: "@mahdanshopp",
+    subtitle: "ما را در تلگرام دنبال کنید",
+    valueDir: "ltr" as const,
+    link: "https://t.me/mahdanshopp",
   },
   {
     id: 4,
-    icon: Clock,
-    title: "ساعات کاری",
-    value: "شنبه تا پنجشنبه: ۹ صبح تا ۶ عصر",
-    subtitle: "جمعه‌ها: تعطیل",
-    valueDir: "rtl" as const,
+    icon: MessageCircle,
+    title: "بله",
+    value: "@mahdanshopp",
+    subtitle: "ما را در بله دنبال کنید",
+    valueDir: "ltr" as const,
+    link: "https://ble.ir/mahdanshopp",
   },
   {
     id: 5,
-    icon: Camera,
+    icon: UserRound,
+    title: "ادمین در تلگرام",
+    value: "@MahdanAdmin",
+    subtitle: "ارتباط مستقیم با ادمین",
+    valueDir: "ltr" as const,
+    link: "https://t.me/MahdanAdmin",
+  },
+  {
+    id: 6,
+    icon: UserRound,
+    title: "ادمین در بله",
+    value: "@MahdanAdmin",
+    subtitle: "ارتباط مستقیم با ادمین",
+    valueDir: "ltr" as const,
+    link: "https://ble.ir/MahdanAdmin",
+  },
+  {
+    id: 7,
+    icon: Instagram,
     title: "اینستاگرام",
     value: "@mahdanshop",
     subtitle: "ما را دنبال کنید",
     valueDir: "ltr" as const,
     link: "https://instagram.com/mahdanshop",
-  },
-  {
-    id: 6,
-    icon: SendIcon,
-    title: "تلگرام",
-    value: "@mahdanshop",
-    subtitle: "کانال تلگرام ما",
-    valueDir: "ltr" as const,
-    link: "https://t.me/mahdanshop",
   },
 ];
 
@@ -133,7 +146,6 @@ export default function ContactPage() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // تابع handleChange با تایپ صحیح
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -208,8 +220,8 @@ export default function ContactPage() {
     }
   };
   return (
-    <div className="min-h-screen  pt-12">
-      <div className="container mx-auto px-4">
+    <div className=" min-h-screen  pt-12">
+      <div className="container max-w-6xl mx-auto px-4">
         <div className="text-center mb-12 justify-items-center grid gap-6">
           <div className=" flex items-center justify-between gap-5">
             <Image
@@ -302,6 +314,7 @@ export default function ContactPage() {
                       <p className="text-sm text-gray-500">{item.title}</p>
                       {item.link ? (
                         <a
+                          dir={item.valueDir}
                           href={item.link}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -326,7 +339,6 @@ export default function ContactPage() {
                 ))}
               </div>
             </div>
-
           </div>
         </div>
       </div>

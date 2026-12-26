@@ -2,6 +2,7 @@ import Image from "next/image";
 import BannerSlider from "./BannerSlider";
 import ShowProductButton from "./showProductButton";
 import BannerMobile from "./BannerMobile";
+import HeroSection from "./HeroSection";
 
 export default function Banner() {
   return (
@@ -41,13 +42,10 @@ export default function Banner() {
         </div>
       </div> */}
 
-      <div className="hidden md:block lg:block  w-full  ">
-          <BannerSlider />
-      </div>      
+          {/* <BannerSlider /> */}
+          <HeroSection/>
 
-      <div className="md:hidden   w-full  ">
-        <BannerMobile></BannerMobile>
-      </div>
+      
     </>
   );
 }

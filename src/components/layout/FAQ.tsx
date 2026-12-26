@@ -189,265 +189,100 @@ const FAQ = () => {
   };
 
   return (
-    <section
-      dir="rtl"
-      className="mx-4 px-4 py-8 md:mx-8 lg:mx-12"
-    >
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-8 text-center md:mb-10">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-100 text-pink-600">
-            <Headphones size={24} />
-          </div>
-
-          <h2 className="text-2xl font-black text-gray-900 md:text-3xl">
-            چطور می‌تونیم کمکت کنیم؟
+    <section dir="rtl" className="px-4 py-12">
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-8 text-center">
+          <Image
+            src="/images/FAQ.png"
+            alt=""
+            width={420}
+            height={420}
+            className="mx-auto h-auto w-40"
+          />
+          <h2 className="mt-3 text-2xl font-black text-pink-900 md:text-3xl">
+            چطور می‌تونیم کمکت کنیم؟ 🎀
           </h2>
-
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-gray-500 md:text-base">
-            سوالات متداولت درباره سفارش، پرداخت، ارسال و
-            پیش‌سفارش را اینجا پیدا کن.
-          </p>
         </div>
-        <div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {categories.map((category) => {
-            const Icon = category.icon;
-            const isActive =
-              activeCategory === category.id;
+        <div className="mb-6 flex flex-wrap justify-center gap-2">
+          {categories.map(({ id, title, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => handleCategoryChange(id)}
+              aria-pressed={activeCategory === id}
+              className={`flex items-center gap-2 rounded-full border-2 border-white px-4 py-2 text-sm font-bold shadow-sm transition ${
+                activeCategory === id
+                  ? "bg-pink-500 text-white shadow-pink-300"
+                  : "bg-white/80 text-pink-800 hover:bg-pink-100"
+              }`}
+            >
+              <Icon size={16} />
+              {title}
+            </button>
+          ))}
+        </div>
+
+        <div className="divide-y divide-pink-100 rounded-4xl border-4 border-white bg-white/85 px-5 shadow-lg shadow-pink-300/30 md:px-7">
+          {currentCategory.faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
 
             return (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() =>
-                  handleCategoryChange(category.id)
-                }
-                className={`
-                  group rounded-2xl border p-4 text-right
-                  transition-all duration-300
-                  ${
-                    isActive
-                      ? "border-pink-200 bg-pink-50 shadow-sm"
-                      : "border-gray-100 bg-white hover:border-pink-100 hover:bg-pink-50/40"
-                  }
-                `}
-              >
+              <div key={faq.question}>
+                <button
+                  type="button"
+                  onClick={() => toggleFAQ(index)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-3 py-4 text-right"
+                >
+                  <span
+                    className={`text-sm font-bold leading-6 md:text-base ${
+                      isOpen ? "text-pink-600" : "text-gray-800"
+                    }`}
+                  >
+                    {faq.question}
+                  </span>
+                  <ChevronDown
+                    size={18}
+                    className={`shrink-0 text-pink-400 transition-transform duration-300 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
                 <div
-                  className={`
-                    mb-3 flex h-10 w-10 items-center justify-center
-                    rounded-xl transition-all
-                    ${
-                      isActive
-                        ? "bg-pink-600 text-white"
-                        : "bg-gray-100 text-gray-500 group-hover:bg-pink-100 group-hover:text-pink-600"
-                    }
-                  `}
+                  className={`grid transition-all duration-300 ${
+                    isOpen ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+                  }`}
                 >
-                  <Icon size={19} />
+                  <div className="overflow-hidden">
+                    <p className="whitespace-pre-line pb-5 text-sm leading-8 text-gray-600">
+                      {faq.answer}
+                    </p>
+                  </div>
                 </div>
-
-                <p
-                  className={`
-                    text-sm font-black
-                    ${
-                      isActive
-                        ? "text-pink-700"
-                        : "text-gray-800"
-                    }
-                  `}
-                >
-                  {category.title}
-                </p>
-
-                <p className="mt-1 hidden text-[11px] leading-5 text-gray-400 sm:block">
-                  {category.description}
-                </p>
-              </button>
+              </div>
             );
           })}
         </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-          <div>
-            <div className="mb-4 flex items-center justify-between">
-              <div>
-                <h3 className="text-lg font-black text-gray-900">
-                  {currentCategory.title}
-                </h3>
 
-                <p className="mt-1 text-xs text-gray-400">
-                  {currentCategory.description}
-                </p>
-              </div>
-              <span className="rounded-full bg-gray-100 px-3 py-1 text-[11px] font-bold text-gray-500">
-                {currentCategory.faqs.length} سوال
-              </span>
-            </div>
-            <div className="space-y-3">
-              {currentCategory.faqs.map((faq, index) => {
-                const isOpen = openIndex === index;
-                return (
-                  <div
-                    key={faq.question}
-                    className={`
-                      overflow-hidden rounded-2xl border
-                      transition-all duration-300
-                      ${
-                        isOpen
-                          ? "border-pink-200 bg-pink-50/50 shadow-sm"
-                          : "border-gray-100 bg-white hover:border-pink-100"
-                      }
-                    `}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleFAQ(index)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center gap-3 px-4 py-4 text-right md:px-5"
-                    >
-                      <span
-                        className={`
-                          flex h-8 w-8 shrink-0 items-center justify-center
-                          rounded-xl text-[11px] font-black
-                          transition-all
-                          ${
-                            isOpen
-                              ? "bg-pink-600 text-white"
-                              : "bg-gray-100 text-gray-400"
-                          }
-                        `}
-                      >
-                        {String(index + 1).padStart(2, "۰")}
-                      </span>
-
-                      <span
-                        className={`
-                          flex-1 text-sm font-bold leading-6
-                          ${
-                            isOpen
-                              ? "text-pink-700"
-                              : "text-gray-800"
-                          }
-                        `}
-                      >
-                        {faq.question}
-                      </span>
-
-                      <span
-                        className={`
-                          flex h-8 w-8 shrink-0 items-center justify-center
-                          rounded-full transition-all
-                          ${
-                            isOpen
-                              ? "bg-white text-pink-600"
-                              : "bg-gray-50 text-gray-400"
-                          }
-                        `}
-                      >
-                        <ChevronDown
-                          size={17}
-                          className={`transition-transform duration-300 ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
-                        />
-                      </span>
-                    </button>
-
-                    <div
-                      className={`
-                        grid transition-all duration-300 ease-in-out
-                        ${
-                          isOpen
-                            ? "grid-rows-[1fr]"
-                            : "grid-rows-[0fr]"
-                        }
-                      `}
-                    >
-                      <div className="overflow-hidden">
-                        <div className="border-t border-pink-100/70 px-5 pb-5 pt-4">
-                          <p className="whitespace-pre-line text-sm leading-8 text-gray-600">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-          <div className="order-first lg:order-last lg:sticky lg:top-6">
-            <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-pink-50 via-white to-rose-100 p-5 md:p-7">
-              <div className="relative z-10">
-                <span className="inline-flex rounded-full bg-white px-4 py-2 text-xs font-bold text-pink-600 shadow-sm">
-                  {currentCategory.title}
-                </span>
-
-                <h3 className="mt-4 text-xl font-black leading-8 text-gray-900 md:text-2xl">
-                  پاسخ سوالاتت
-                  <br />
-                  همین‌جاست
-                </h3>
-
-                <p className="mt-3 max-w-sm text-sm leading-7 text-gray-500">
-                  موضوع موردنظرت را انتخاب کن تا سوالات و
-                  راهنمای مربوط به همان بخش را ببینی.
-                </p>
-              </div>
-              <div className="relative mt-4 flex justify-center">
-                <Image
-                  src="/images/FAQ.png"
-                  alt="سوالات متداول"
-                  width={420}
-                  height={420}
-                  priority
-                  className="h-auto w-full max-w-82.5 object-contain"
-                />
-              </div>
-
-              <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-pink-200/40 blur-3xl" />
-              <div className="absolute -right-10 top-20 h-28 w-28 rounded-full bg-rose-200/30 blur-3xl" />
-            </div>
-          </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-center">
+          <p className="w-full text-sm font-bold text-pink-800">
+            جوابت رو پیدا نکردی؟
+          </p>
+          <a
+            href="tel:12345678"
+            className="flex items-center gap-2 rounded-full bg-pink-500 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-pink-600"
+          >
+            <Headphones size={16} />
+            تماس با پشتیبانی
+          </a>
+          <a
+            href="mailto:support@site.com"
+            className="rounded-full border-2 border-white bg-white/80 px-6 py-2 text-sm font-bold text-pink-800 transition hover:bg-pink-100"
+          >
+            ایمیل پشتیبانی
+          </a>
         </div>
-        <div className="mt-8 rounded-4xl bg-[#ffcccc] p-6 text-pink-700 md:mt-10 md:p-8">
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-500/10 text-pink-400">
-                  <Headphones size={18} />
-                </div>
-
-                <span className="text-sm font-bold text-pink-500">
-                  پاسخ سوالت را پیدا نکردی؟
-                </span>
-              </div>
-
-              <h3 className="mt-3 text-lg font-black md:text-xl">
-                با پشتیبانی در ارتباط باش
-              </h3>
-
-              <p className="mt-1 text-xs leading-6 text-gray-900">
-                شماره سفارش را هنگام پیگیری در اختیار داشته باش.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a
-                href="tel:12345678"
-                className="rounded-xl bg-pink-600 px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-pink-700"
-              >
-                تماس با پشتیبانی
-              </a>
-
-              <a
-                href="mailto:support@site.com"
-                className="rounded-xl border border-white/10 bg-white px-6 py-3 text-center text-sm font-bold text-gray-800 transition hover:bg-white/70"
-              >
-                ایمیل پشتیبانی
-              </a>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
   );

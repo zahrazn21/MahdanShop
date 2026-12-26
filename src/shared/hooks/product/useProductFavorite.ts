@@ -1,36 +1,31 @@
 import { useState } from "react";
+import { useFavorites } from "./FavoritesContext";
 
 interface UseProductFavoriteParams {
   productId: string;
-  initialFavorited: boolean;
 }
 
-export function useProductFavorite({
-  productId,
-  initialFavorited,
-}: UseProductFavoriteParams) {
-  const [favorited, setFavorited] = useState(initialFavorited);
+export function useProductFavorite({ productId }: UseProductFavoriteParams) {
+  const { isFavorite, setFavorite } = useFavorites();
   const [isTogglingFavorite, setIsTogglingFavorite] = useState(false);
+
+  const favorited = isFavorite(productId);
 
   const handleToggleFavorite = async () => {
     const previous = favorited;
-    const next = !previous;
 
-    setFavorited(next);
+    setFavorite(productId, !previous);
     setIsTogglingFavorite(true);
 
     try {
       const response = await fetch("/api/favorites", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          productId,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId }),
       });
 
       if (response.status === 401) {
+        setFavorite(productId, previous);
         window.location.href = "/login";
         return;
       }
@@ -40,18 +35,13 @@ export function useProductFavorite({
       }
 
       const data = await response.json();
-
-      setFavorited(Boolean(data.favorited));
+      setFavorite(productId, Boolean(data.favorited));
     } catch {
-      setFavorited(previous);
+      setFavorite(productId, previous);
     } finally {
       setIsTogglingFavorite(false);
     }
   };
 
-  return {
-    favorited,
-    isTogglingFavorite,
-    handleToggleFavorite,
-  };
+  return { favorited, isTogglingFavorite, handleToggleFavorite };
 }

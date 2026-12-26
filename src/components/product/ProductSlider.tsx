@@ -13,7 +13,7 @@ import ProductCard from "./ProductCard";
 import EmptyState from "../../shared/ui/EmptyState";
 import { useProducts } from "@/src/shared/hooks/useProducts";
 import Image from "next/image";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import ProductsGridSkeleton from "../../shared/ui/ProductsGridSkeleton";
 import { getCategoryName } from "../categories/CategoryItems";
 
@@ -24,12 +24,7 @@ type Props = {
 
   category?: string;
 
-  sortBy?:
-    | "newest"
-    | "oldest"
-    | "price-low"
-    | "price-high"
-    | "best-selling";
+  sortBy?: "newest" | "oldest" | "price-low" | "price-high" | "best-selling";
 
   minPrice?: string;
 
@@ -67,31 +62,16 @@ export default function ProductSlider({
     page: 1,
   });
 
-  const [toast, setToast] = useState({
-    show: false,
-    message: "",
-  });
-
   const products = data?.products ?? [];
 
-  const handleAddToCart = (productName: string) => {
-    setToast({
-      show: true,
-      message: `${productName} به سبد خرید اضافه شد`,
-    });
-
-    setTimeout(() => {
-      setToast({
-        show: false,
-        message: "",
-      });
-    }, 3000);
-  };
-
-
-if (!isLoading && !error && sortBy === "best-selling" && products.length < 4) {
-  return null;
-}
+  if (
+    !isLoading &&
+    !error &&
+    sortBy === "best-selling" &&
+    products.length < 4
+  ) {
+    return null;
+  }
 
   const nextButton = `slider-next-${sliderId}`;
   const prevButton = `slider-prev-${sliderId}`;
@@ -131,14 +111,13 @@ if (!isLoading && !error && sortBy === "best-selling" && products.length < 4) {
 
     return query ? `/products?${query}` : "/products";
   };
-
+  if (!isLoading && products.length === 0) {
+    return null;
+  }
   return (
-    <div className="w-full md:px-3" id="products-section">
+    <div className="w-full md:px-3 " id="products-section">
       {title && (
-        <div
-          dir="rtl"
-          className="mb-5 flex items-center justify-between px-3"
-        >
+        <div dir="rtl" className="mb-5 flex items-center justify-between px-3">
           <div className="flex items-center">
             <Image
               src="/images/love.png"
@@ -148,9 +127,7 @@ if (!isLoading && !error && sortBy === "best-selling" && products.length < 4) {
               className="w-10 h-auto rotate-6"
             />
 
-            <h2 className="text-xl font-bold text-gray-800">
-              {title}
-            </h2>
+            <h2 className="md:text-xl font-bold text-gray-800">{title}</h2>
           </div>
 
           <Link
@@ -192,83 +169,73 @@ if (!isLoading && !error && sortBy === "best-selling" && products.length < 4) {
           }}
         />
       ) : (
-        <div className="relative container mx-auto sm:px-3 md:px-20">
-        <button
-          className={`${nextButton} absolute left-5 top-[43.75%] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow transition-all hover:bg-pink-50 md:flex`}
-          aria-label="محصول بعدی"
-        >
-          ‹
-        </button>
+        <div className="relative container mx-auto sm:px-3 md:px-20 ">
+          <button
+            className={`${nextButton} absolute left-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow transition-all hover:bg-pink-50 md:flex disabled:opacity-30 disabled:cursor-default disabled:hover:bg-white`}
+            aria-label="محصول بعدی"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
 
-        <button
-          className={`${prevButton} absolute right-5 top-[43.75%] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow transition-all hover:bg-pink-50 md:flex`}
-          aria-label="محصول قبلی"
-        >
-          ›
-        </button>
+          <button
+            className={`${prevButton} absolute right-5 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow transition-all hover:bg-pink-50 md:flex disabled:opacity-30 disabled:cursor-default disabled:hover:bg-white`}
+            aria-label="محصول قبلی"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
 
-        <Swiper
-          dir="rtl"
-          modules={[Navigation]}
-          navigation={{
-            nextEl: `.${nextButton}`,
-            prevEl: `.${prevButton}`,
-          }}
-          spaceBetween={12}
-          slidesPerView={2.2}
-          slidesOffsetBefore={12}
-          slidesOffsetAfter={12}
-          breakpoints={{
-            480: {
-              slidesPerView: 2.6,
-            },
+          <Swiper
+            dir="rtl"
+            modules={[Navigation]}
+            navigation={{
+              nextEl: `.${nextButton}`,
+              prevEl: `.${prevButton}`,
+            }}
+            spaceBetween={12}
+            slidesPerView={2.2}
+            slidesOffsetBefore={12}
+            slidesOffsetAfter={12}
+            breakpoints={{
+              480: {
+                slidesPerView: 2.6,
+              },
 
-            640: {
-              slidesPerView: 3.4,
-            },
+              640: {
+                slidesPerView: 3.4,
+              },
 
-            768: {
-              slidesPerView: 4,
-              spaceBetween: 0,
-              slidesOffsetBefore: 0,
-              slidesOffsetAfter: 0,
-            },
+              768: {
+                slidesPerView: 3,
+                spaceBetween: 0,
+                slidesOffsetBefore: 0,
+                slidesOffsetAfter: 0,
+              },
 
-            1024: {
-              slidesPerView: 4,
-              spaceBetween: 0,
-              slidesOffsetBefore: 0,
-              slidesOffsetAfter: 0,
-            },
+              1024: {
+                slidesPerView: 4,
+                spaceBetween: 0,
+                slidesOffsetBefore: 0,
+                slidesOffsetAfter: 0,
+              },
 
-            1280: {
-              slidesPerView: 5,
-              spaceBetween: 0,
-              slidesOffsetBefore: 0,
-              slidesOffsetAfter: 0,
-            },
-          }}
-          className="category-swiper text-center"
-        >
-          {products.map((item: any) => (
-            <SwiperSlide
-              key={item.id}
-              className="z-40 overflow-visible! py-3 md:py-10 md:pl-3 md:pr-2"
-            >
-              <ProductCard
-                onAddToCart={handleAddToCart}
-                productItems={item}
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
-
-      )}
-     
-      {toast.show && (
-        <div className="fixed bottom-4 left-4 z-50 rounded-lg bg-green-500 px-4 py-2 text-white shadow-lg">
-          {toast.message}
+              1280: {
+                slidesPerView: 4,
+                spaceBetween: 0,
+                slidesOffsetBefore: 0,
+                slidesOffsetAfter: 0,
+              },
+            }}
+            className="category-swiper text-center disabled:opacity-40"
+          >
+            {products.map((item: any) => (
+              <SwiperSlide
+                key={item.id}
+                className="z-40 overflow-visible! py-3 md:py-4 md:pl-3 md:pr-2"
+              >
+                <ProductCard productItems={item} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       )}
     </div>

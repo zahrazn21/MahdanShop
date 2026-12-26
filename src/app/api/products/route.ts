@@ -5,6 +5,7 @@ import { Prisma } from "@prisma/client";
 import { unstable_cache } from "next/cache";
 import { computeStockAndAvailability } from "@/src/shared/lib/productAvailability";
 import { requireAdmin } from "@/src/shared/lib/auth/requireAdmin";
+import Fuse from "fuse.js";
 
 const listSelect = {
   id: true,
@@ -153,7 +154,13 @@ export async function GET(req: Request) {
 
     const rawSearch = searchParams.get("search")?.trim() || "";
     const searchVariants = rawSearch ? getSearchVariants(rawSearch) : [];
+    const adminView = searchParams.get("admin") === "true";
+    const showArchived = searchParams.get("status") === "ARCHIVED";
 
+    if (adminView) {
+      const denied = await requireAdmin();
+      if (denied) return denied;
+    }
     if (
       !Number.isInteger(pageParam) ||
       !Number.isInteger(limitParam) ||
@@ -185,7 +192,21 @@ export async function GET(req: Request) {
         ? Number(maxPriceParam)
         : undefined;
 
+    const stockFilter: Prisma.ProductWhereInput = inStock
+      ? {
+          OR: [
+            { availabilityType: "PRE_ORDER", isAvailable: true },
+            { availabilityType: "IN_STOCK", stock: { gt: 0 } },
+          ],
+        }
+      : {};
+
     const where: Prisma.ProductWhereInput = {
+      status: adminView
+        ? showArchived
+          ? "ARCHIVED"
+          : { not: "ARCHIVED" }
+        : { in: ["ACTIVE", "OUT_OF_STOCK"] },
       category: category || undefined,
       scope: scope !== "all" ? scope : undefined,
       price: {
@@ -220,7 +241,27 @@ export async function GET(req: Request) {
           : {},
       ],
     };
+    const term = normalizeSearch(rawSearch).toLowerCase();
 
+    if (term.length >= 3 && (await prisma.product.count({ where })) === 0) {
+      const candidates = await prisma.product.findMany({
+        where: { ...where, AND: [stockFilter] },
+        select: { id: true, name: true, brand: true },
+      });
+
+      const fuse = new Fuse(
+        candidates.map(({ id, name, brand }) => ({
+          id,
+          name: normalizeSearch(name),
+          brand: normalizeSearch(brand ?? ""),
+        })),
+        { keys: ["name", "brand"], threshold: 0.35, ignoreLocation: true },
+      );
+
+      const ids = fuse.search(term).map(({ item }) => item.id);
+
+      where.AND = [stockFilter, { id: { in: ids } }];
+    }
     if (sortBy === "best-selling") {
       const soldProducts = await getSoldProducts();
 

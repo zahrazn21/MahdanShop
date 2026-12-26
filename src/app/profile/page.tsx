@@ -130,7 +130,7 @@ export default function ProfilePage() {
 
   return (
     <main
-      className="min-h-screen px-3 py-5 sm:px-5 sm:py-7 lg:px-8 lg:py-5"
+      className="min-h-screen px-3 py-5 sm:px-5 sm:py-7 lg:px-8 lg:py-8"
       dir="rtl"
     >
       <div className="mx-auto max-w-5xl space-y-4 sm:space-y-6">

@@ -43,7 +43,7 @@ const categoryGroups = [
 type GroupId = (typeof categoryGroups)[number]["id"];
 
 const itemClass =
-  "flex items-center gap-2 px-3 py-2 text-[14px] font-medium text-pink-900 hover:text-pink-600 hover:bg-pink-50 rounded-lg transition-colors";
+  "flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[14px] font-medium text-pink-900 transition-colors hover:bg-pink-100 hover:text-pink-600";
 
 export default function Menu() {
   return <DesktopMenu />;
@@ -138,28 +138,28 @@ function MegaMenu({
   const visibleCategories = categories.filter((c) => c.group === activeGroup);
 
   return (
-    <div className="absolute top-full right-0 w-full pt-3 z-50">
-      <div className="bg-(--color-pink-light) rounded-3xl shadow-xl border border-gray-100 p-2 flex justify-between items-start">
+    <div className="absolute right-0 top-full z-50 w-full animate-menu-in px-10">
+      <div className="flex items-stretch gap-3 rounded-4xl border border-[#f0d6dc] bg-pink-50 p-3 shadow-xl shadow-pink-300/40">
         <PromoBanner
           href="/products?scope=imported"
-          image="/images/bannermobile7_updated.png"
-          title="محصولات وارداتی"
-          widthClass="w-60"
+          image="/images/Global Imports Banner.png"
+          // title="محصولات وارداتی"
           bgPosition="bg-bottom"
-          variant="arrow"
           onNavigate={onNavigate}
         />
 
-        <div className="flex-auto relative mx-2">
-          <div className="flex border-b border-b-pink-200 px-2">
+        <div className="min-w-0 flex-1">
+          <div className="flex justify-center gap-2 py-1">
             {categoryGroups.map((group) => (
               <button
                 key={group.id}
+                type="button"
                 onClick={() => onGroupChange(group.id)}
-                className={`flex-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                aria-pressed={activeGroup === group.id}
+                className={`rounded-full px-5 py-2 text-sm font-bold transition-colors ${
                   activeGroup === group.id
-                    ? "bg-pink-50 text-pink-600"
-                    : "text-pink-900 hover:text-pink-600"
+                    ? "bg-pink-500 text-white shadow-md shadow-pink-300"
+                    : "bg-white text-pink-900 hover:bg-pink-100"
                 }`}
               >
                 {group.name}
@@ -167,25 +167,28 @@ function MegaMenu({
             ))}
           </div>
 
-          <div className="py-2 grid grid-cols-2 divide-x divide-x-reverse divide-pink-50">
+          <div className="mx-auto mt-5 flex max-w-lg flex-wrap justify-center gap-x-10 gap-y-4">
+            {" "}
             {visibleCategories.map((category) => (
               <Link
                 key={category.id}
                 href={`/products?category=${encodeURIComponent(category.slug)}`}
                 onClick={onNavigate}
-                className="text-sm text-pink-800 hover:bg-pink-50 hover:text-pink-600 transition-colors"
+                className="group flex w-28 flex-col items-center gap-2 text-center text-sm font-medium text-pink-900 hover:text-pink-600"
               >
-                <div className="p-2 mx-3 border-b-2 border-b-pink-50 flex justify-between items-center gap-2">
-                  <Image
-                    src={category.image}
-                    alt={category.name}
-                    width={400}
-                    height={300}
-                    className="w-17 h-15 object-cover"
-                  />
-                  {category.name}
-                  <ChevronLeft className="w-4 h-4 text-pink-300" />
+                <div className="transition-[rotate] duration-300 filter-[drop-shadow(2px_0_0_white)_drop-shadow(-2px_0_0_white)_drop-shadow(0_2px_0_white)_drop-shadow(0_-2px_0_white)] group-hover:rotate-12">
+                  <div className="grid size-28 place-items-center bg-pink-100 mask-[url(/images/hero1.png)] mask-contain mask-center mask-no-repeat">
+                    {" "}
+                    <Image
+                      src={category.image}
+                      alt=""
+                      width={160}
+                      height={160}
+                      className="size-24 scale-125 object-contain mix-blend-multiply"
+                    />
+                  </div>
                 </div>
+                {category.name}
               </Link>
             ))}
           </div>
@@ -193,11 +196,9 @@ function MegaMenu({
 
         <PromoBanner
           href="/products?scope=domestic"
-          image="/images/bannermobile6_cleaned.png"
-          title="محصولات موجود در ایران"
-          widthClass="w-80"
+          image="/images/Iranian Stock Delivery Scene.png"
+          // title="موجود در ایران"
           bgPosition="bg-right"
-          variant="plain"
           onNavigate={onNavigate}
         />
       </div>
@@ -210,45 +211,34 @@ function PromoBanner({
   onNavigate,
   image,
   title,
-  widthClass,
   bgPosition,
-  variant,
 }: {
   href: string;
   onNavigate: () => void;
   image: string;
-  title: string;
-  widthClass: string;
+  title?: string;
   bgPosition: string;
-  variant: "arrow" | "plain";
 }) {
   return (
     <Link
       href={href}
       onClick={onNavigate}
-      className={`relative block ${widthClass} h-80 rounded-2xl overflow-hidden group`}
+      className="group relative block min-h-80 w-56 shrink-0 overflow-hidden rounded-3xl border-2 border-white bg-pink-200 xl:w-100"
     >
       <div
         className={`absolute inset-0 bg-cover ${bgPosition} transition-transform duration-500 group-hover:scale-105`}
         style={{ backgroundImage: `url('${image}')` }}
       />
-      <div className="absolute inset-0 bg-black/5 group-hover:bg-black/10 transition-colors" />
 
-      <div className="absolute top-6 right-5 bg-white/90 backdrop-blur-sm text-pink-800 font-bold px-4 py-2 rounded-xl shadow-sm">
-        {title}
-      </div>
+      {title && (
+        <div className="absolute inset-x-3 top-4 rounded-full bg-white/90 px-3 py-2 text-center text-sm font-bold text-pink-800 shadow-sm">
+          {title}
+        </div>
+      )}
 
-      <div className="absolute left-5 bottom-10">
-        {variant === "arrow" ? (
-          <div className="group/button relative w-25 h-8 px-5 rounded-2xl flex items-center bg-(--color-pink-light) hover:bg-(--color-pink-dark) text-pink-800 hover:text-white font-medium transition-all duration-300">
-            خرید
-            <ChevronLeft className="absolute top-0 left-0 w-8 h-8 p-2 rounded-full bg-(--color-pink) text-(--color-pink-light) group-hover/button:bg-(--color-pink-light) group-hover/button:text-pink-800 transition-colors" />
-          </div>
-        ) : (
-          <div className="w-25 h-8 rounded-[10px] grid place-content-center text-center bg-(--color-pink) hover:bg-(--color-pink-dark) text-white transition-colors">
-            خرید
-          </div>
-        )}
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border-2 border-white bg-pink-500 px-6 py-1.5 text-sm font-bold text-white transition-colors group-hover:bg-pink-600">
+        خرید
+        <ChevronLeft className="size-4" />
       </div>
     </Link>
   );

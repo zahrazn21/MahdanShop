@@ -18,6 +18,9 @@ type User = {
   username?: string;
 };
 
+const iconButton =
+  "relative flex h-11 w-11 items-center justify-center rounded-full transition duration-300 hover:bg-pink-100 hover:text-pink-500";
+
 export default function Navbar() {
   const router = useRouter();
 
@@ -75,19 +78,16 @@ export default function Navbar() {
 
     loadUser();
   }, []);
-
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
+      const y = window.scrollY;
+      setScrolled((prev) => (prev ? y > 20 : y > 90));
     };
 
     handleScroll();
-
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const loadNotifications = useCallback(async () => {
@@ -211,178 +211,186 @@ export default function Navbar() {
       router.push("/profile/shipping-debts");
     }
   };
-
+  const handleScroll = () => {
+    setScrolled((prev) => (prev ? window.scrollY > 20 : window.scrollY > 90));
+  };
   return (
-    <div className="mb-5 w-full">
+    <div className="mb-5 w-full sticky top-0 z-50 md:mb-2  md:w-auto">
       <nav
         dir="rtl"
-        className="
-          relative my-4 flex items-center rounded-3xl py-
-          md:mx-4 md:my-8 md:h-16 md:gap-0
-          md:bg-(--color-pink-light)
-          md:px-5
-          md:shadow-[3px_2px_29px_rgba(207,68,119,72%)]
-          justify-between
-          
-        "
+        className={`relative transition-all duration-300 ${
+          scrolled
+            ? "md:bg-white/80 md:shadow-md md:shadow-pink-200/50 md:backdrop-blur-md"
+            : "md:bg-white"
+        }`}
       >
-        <div className="hidden md:block md:w-32 " />
-        <div className="absolute -right-2 top-1 hidden -translate-y-1/4 drop-shadow-[2px_2px_6px_rgba(190,64,126,59%)] md:block">
-          <Image
-            src="/images/logo2.png"
-            alt="Logo"
-            width={400}
-            height={400}
-            className="md:w-40"
-          />
-        </div>
-        <div className="ml-auto flex justify-evenly items-center">
-          <SearchBox />
-          <Menu />
-        </div>
         <div
-          className={`
-            relative top-0 z-50 mb-5 w-full
-            transition-all duration-300 ease-in-out
-            md:hidden
-            ${scrolled ? "h-16 shadow-sm" : "h-full max-h-12"}
-          `}
+          className={`flex items-center justify-between transition-all duration-300 md:my-0 md:w-full md:gap-3 md:px-6 xl:gap-6 xl:px-10 `}
         >
-          <div
-            className={`
-              flex w-full items-center
-              transition-all duration-300
-              ${
-                scrolled
-                  ? "fixed left-0 top-0 z-50 justify-between bg-white px-4 py-2"
-                  : "justify-center"
-              }
-            `}
+          {" "}
+          <Link
+            href="/"
+            className="hidden shrink-0 transition duration-300 hover:-rotate-6 md:block"
           >
             <Image
-              src="/images/logoMobile3.png"
-              alt="Logo"
-              width={300}
-              height={400}
+              src="/images/logo-girl2.png"
+              alt="Mahdan Shop"
+              width={400}
+              height={300}
               priority
-              className={`
-                object-contain
-                transition-all duration-300 ease-in-out
-                ${scrolled ? "h-auto w-18" : "h-auto w-40"}
-              `}
+              className={`h-20 w-auto transition-transform duration-300 ${scrolled ? "scale-75" : "scale-100"}`}
             />
-            <div
-              className={`
-                flex items-center
-                transition-all duration-300 ease-in-out
-                ${scrolled ? "mr-auto gap-2" : "pointer-events-none mt-2 hidden"}
-              `}
-            >
-              <button
-                type="button"
-                onClick={openMobileSearch}
-                aria-label="جستجو"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-50 text-gray-500 transition hover:bg-gray-100 active:scale-95"
-              >
-                <Search size={19} />
-              </button>
-              <div className="relative" ref={mobileNotificationRef}>
+          </Link>
+          <div className="hidden shrink-0 lg:block">
+            <Menu />
+          </div>
+          <div className="hidden min-w-0 flex-1 justify-end md:flex">
+            <div className="w-full max-w-74">
+              <SearchBox />
+            </div>
+          </div>
+          <div className="relative w-full bg-white px-3 py-2 md:hidden">
+            {" "}
+            <div className="flex items-center justify-between">
+              <Link href="/" className="flex items-center gap-1">
+                <Image
+                  src="/images/logo-girl2.png"
+                  alt=""
+                  width={300}
+                  height={400}
+                  className="h-11 w-auto"
+                />
+                <span dir="ltr" className="text-sm font-black text-[#6b2d45]">
+                  Mahdan Shop
+                </span>
+              </Link>
+
+              <div dir="ltr" className="flex items-center text-pink-800">
+                {/* <Link href="/profile" aria-label="حساب کاربری" className="p-2">
+                  <UserRound size={20} />
+                </Link>
+                <Link
+                  href="/favorites"
+                  aria-label="علاقه‌مندی‌ها"
+                  className="p-2"
+                >
+                  <Heart size={20} />
+                </Link>
+                <Link
+                  href="/cart"
+                  aria-label="سبد خرید"
+                  className="relative p-2"
+                >
+                  <Handbag size={20} />
+                  {itemCount > 0 && <CartBadge count={itemCount} />}
+                </Link> */}
+                <div ref={mobileNotificationRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={toggleNotifications}
+                    aria-label="اعلان‌ها"
+                    className="p-2"
+                  >
+                    <Bell size={20} />
+                  </button>
+                  {notificationOpen && (
+                    <NotificationDropdown
+                      notifications={notifications}
+                      open={notificationOpen}
+                      onClose={() => setNotificationOpen(false)}
+                      onNotificationClick={handleNotificationClick}
+                      onViewAll={handleViewAllNotifications}
+                    />
+                  )}
+                </div>
                 <button
                   type="button"
-                  onClick={toggleNotifications}
-                  aria-label="اعلان‌ها"
-                  className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gray-50 text-gray-500 transition hover:bg-gray-100 active:scale-95"
+                  onClick={openMobileSearch}
+                  aria-label="جستجو"
+                  className="p-2"
                 >
-                  <Bell size={19} />
-
-                  {notifications.length > 0 && (
-                    <NotificationBadge count={notifications.length} mobile />
-                  )}
+                  <Search size={20} />
                 </button>
-
-                {notificationOpen && (
-                  <NotificationDropdown
-                    notifications={notifications}
-                    open={notificationOpen}
-                    onClose={() => setNotificationOpen(false)}
-                    onNotificationClick={handleNotificationClick}
-                    onViewAll={handleViewAllNotifications}
-                  />
-                )}
               </div>
+            </div>
+            <div
+              aria-hidden
+              className={`pointer-events-none absolute inset-x-0 top-full h-4 bg-[radial-gradient(15px_100%_at_50%_0,white_96%,transparent_100%)] bg-repeat-x drop-shadow-[0_2px_1px_rgba(244,114,182,0.3)] transition-[background-size] duration-700 ease-in-out ${
+                scrolled ? "bg-size-[29px_0px]" : "bg-size-[29px_16px]"
+              }`}
+            />
+          </div>
+          <div
+            dir="ltr"
+            className="hidden shrink-0 items-center gap-2 text-pink-800 md:flex"
+          >
+            <Link
+              href="/profile"
+              aria-label="حساب کاربری"
+              className="flex h-11 items-center gap-2 rounded-full border border-pink-200 bg-pink-50 px-3 transition hover:border-pink-400"
+            >
+              <UserRound className="h-6 w-6" />
+              {username && (
+                <span className="text-sm font-bold">{username}</span>
+              )}
+            </Link>
+
+            <Link
+              href="/favorites"
+              aria-label="علاقه‌مندی‌ها"
+              className={iconButton}
+            >
+              <Heart className="h-6 w-6" />
+            </Link>
+
+            <Link
+              href="/cart"
+              className={iconButton}
+              aria-label={`سبد خرید${itemCount > 0 ? `، ${itemCount} کالا` : ""}`}
+            >
+              <Handbag className="h-6 w-6" />
+
+              {itemCount > 0 && <CartBadge count={itemCount} />}
+            </Link>
+
+            <div ref={desktopNotificationRef} className="relative">
+              <button
+                type="button"
+                onClick={toggleNotifications}
+                aria-label="اعلان‌ها"
+                className={iconButton}
+              >
+                <Bell className="h-6 w-6" />
+
+                {notifications.length > 0 && (
+                  <NotificationBadge count={notifications.length} />
+                )}
+              </button>
+
+              {notificationOpen && (
+                <NotificationDropdown
+                  notifications={notifications}
+                  open={notificationOpen}
+                  onClose={() => setNotificationOpen(false)}
+                  onNotificationClick={handleNotificationClick}
+                  onViewAll={handleViewAllNotifications}
+                />
+              )}
             </div>
           </div>
         </div>
-
-        <div
-          dir="ltr"
-          className="hidden items-center justify-between gap-4 text-pink-800 md:flex"
-        >
-          <Link
-            href="/profile"
-            className="flex items-center justify-center transition-all duration-500 hover:text-pink-500"
-          >
-            <UserRound className="h-6 w-6" />
-            <p className="mt-2 font-bold">{username}</p>
-          </Link>
-
-          <Divider />
-
-          <Link href="/favorites">
-            <Heart className="h-6 w-6 transition-all duration-500 hover:text-pink-500" />
-          </Link>
-
-          <Divider />
-
-          <Link
-            href="/cart"
-            className="relative flex items-center justify-center"
-            aria-label={`سبد خرید${itemCount > 0 ? `، ${itemCount} کالا` : ""}`}
-          >
-            <Handbag className="h-6 w-6 transition-all duration-500 hover:text-pink-500" />
-
-            {itemCount > 0 && <CartBadge count={itemCount} />}
-          </Link>
-          <Divider />
-          <div ref={desktopNotificationRef} className="relative">
-            <button
-              type="button"
-              onClick={toggleNotifications}
-              aria-label="اعلان‌ها"
-              className="relative flex items-center justify-center"
-            >
-              <Bell className="h-6 w-6 transition-all duration-500 hover:text-pink-500" />
-
-              {notifications.length > 0 && (
-                <NotificationBadge count={notifications.length} />
-              )}
-            </button>
-
-            {notificationOpen && (
-              <NotificationDropdown
-                notifications={notifications}
-                open={notificationOpen}
-                onClose={() => setNotificationOpen(false)}
-                onNotificationClick={handleNotificationClick}
-                onViewAll={handleViewAllNotifications}
-              />
-            )}
+        <div className="hidden md:block lg:hidden">
+          <div className="relative mx-auto flex max-w-6xl justify-center px-4 py-1">
+            <Menu />
           </div>
         </div>
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 top-full hidden h-6 bg-[radial-gradient(23px_100%_at_50%_0,white_96%,transparent_100%)] bg-repeat-x drop-shadow-[0_2px_1px_rgba(244,114,182,0.3)] transition-[background-size] duration-700 ease-in-out md:block ${
+            scrolled ? "bg-size-[44px_0px]" : "bg-size-[44px_24px]"
+          }`}
+        />
       </nav>
-
-      <div
-        className={`
-          px-5 transition-all duration-300 md:hidden
-          ${
-            scrolled
-              ? "pointer-events-none max-h-0 overflow-hidden opacity-0"
-              : "max-h-20 opacity-100"
-          }
-        `}
-      >
-        <SearchBoxMobile onOpen={openMobileSearch} />
-      </div>
 
       <MobileSearchOverlay
         open={mobileSearchOpen}
@@ -390,10 +398,6 @@ export default function Navbar() {
       />
     </div>
   );
-}
-
-function Divider() {
-  return <div className="h-9 w-0 border-r-2 border-r-[#f8e3ef]" />;
 }
 
 function NotificationBadge({

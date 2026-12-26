@@ -35,7 +35,7 @@ export const categories: Category[] = [
   {
     id: "1",
     name: "لوازم آرایشی",
-    image: "/images/categories/new/cosmetic.png",
+    image: "/images/categories/cosmetic.png",
     hoverImg: "/images/categories/cosmetic2.png",
     slug: "cosmetics",
     group: "beauty",
@@ -44,7 +44,7 @@ export const categories: Category[] = [
   {
     id: "2",
     name: "مراقبت از پوست، مو و بدن",
-    image: "/images/categories/new/skin-care.png",
+    image: "/images/categories/skin-care.png",
     hoverImg: "/images/categories/skin-care2.png",
     slug: "personal-care",
     group: "beauty",

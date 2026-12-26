@@ -53,7 +53,6 @@ export default function AboutPage() {
             height={600}
             src="/images/bannerAbout.png"
             alt="درباره ما"
-            
             className="object-cover brightness-50"
             priority
           />
@@ -63,7 +62,8 @@ export default function AboutPage() {
             داستان ما
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-90 animate-fade-in-up">
-            از سال ۱۴۰۰ با عشق به زیبایی و کیفیت، مسیر خود را آغاز کردیم
+            از ۱۶ اسفند ۱۴۰۲ با تمرکز بر تأمین و واردات مستقیم کالا از چین همراه
+            شما هستیم
           </p>
         </div>
       </section>
@@ -104,9 +104,13 @@ export default function AboutPage() {
               مهدان شاپ دنیایی از زیبایی و شادی
             </p>
             <p dir="rtl" className="text-pink-800 leading-relaxed text-center">
-              ما در مهدان شاپ با عشق و دقت محصولاتی خاص و باکیفیت و فانتزی برای
-              شما عزیزان انتخاب کرده ایم تا لحاضاتی کیوت و دوست داشتنی داشته
-              باشید.
+              مهدان شاپ از ۱۶ اسفند ۱۴۰۲ فعالیت خود را با تمرکز بر تأمین و
+              واردات مستقیم کالا از چین آغاز کرد.
+            </p>
+            <p dir="rtl" className="text-pink-800 leading-relaxed text-center">
+              ما با تجربه در خرید و تأمین کالا از پلتفرم‌های Taobao و 1688،
+              سفارش‌های خرده و عمده را پوشش می‌دهیم و در کنار آن، محصولات منتخب
+              را به‌صورت موجودی آماده عرضه می‌کنیم.
             </p>
           </div>
         </div>
@@ -146,10 +150,9 @@ export default function AboutPage() {
               <Target className="w-8 h-8" />
             </div>
             <h2 className="text-3xl font-bold mb-4">هدف ما</h2>
-            <p className="text-lg leading-relaxed mb-6">
-              ما در فروشگاه محدان فراتر از یک فروشگاه هستیم. هدف ما ایجاد
-              تجربه‌ای لذت‌بخش از خرید است. می‌خواهیم هر بار که محصولات ما را
-              استفاده میکنید، لبخند بر لبانتان بنشیند و احساس خاص بودن کنید.
+            <p dir="rtl" className="text-lg leading-relaxed mb-6">
+              هدف ما ایجاد دسترسی ساده‌تر و مطمئن‌تر به تنوعی از محصولات بازار
+              چین است؛ از انتخاب و تأمین کالا تا رسیدن آن به دست مشتری.
             </p>
             <p className="text-white/80">
               زیبایی حق همه است، ما فقط راه را نشان می‌دهیم

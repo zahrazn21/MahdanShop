@@ -1,197 +1,118 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Search, X } from "lucide-react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ArrowRight, Clock, Search, X } from "lucide-react";
 
-interface MobileSearchOverlayProps {
+type Props = {
   open: boolean;
   onClose: () => void;
+};
+
+const STORAGE_KEY = "mahdan-search-history";
+
+function readHistory(): string[] {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
 }
 
-export default function MobileSearchOverlay({
-  open,
-  onClose,
-}: MobileSearchOverlayProps) {
-  const router = useRouter();
+export default function MobileSearchOverlay({ open, onClose }: Props) {
+  return open ? <SearchScreen onClose={onClose} /> : null;
+}
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
+function SearchScreen({ onClose }: { onClose: () => void }) {
+  const router = useRouter();
+  const [query, setQuery] = useState("");
+  const [history, setHistory] = useState<string[]>(readHistory);
 
   useEffect(() => {
-    if (!open) {
-      document.body.style.overflow = "";
-      return;
-    }
-
+    const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const timer = setTimeout(() => {
-      inputRef.current?.focus();
-    }, 100);
-
     return () => {
-      clearTimeout(timer);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previous;
     };
-  }, [open]);
+  }, []);
 
-  useEffect(() => {
-    if (!open) return;
+  const saveHistory = (items: string[]) => {
+    setHistory(items);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {}
+  };
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
+  const search = (value: string) => {
+    const term = value.trim();
+    if (!term) return;
 
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open, onClose]);
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const value = searchTerm.trim();
-
-    if (!value) return;
-
+    saveHistory([term, ...history.filter((item) => item !== term)].slice(0, 8));
     onClose();
-    router.push(`/products?search=${encodeURIComponent(value)}`);
+    router.push(`/products?search=${encodeURIComponent(term)}`);
   };
 
-  const clearSearch = () => {
-    setSearchTerm("");
-
-    requestAnimationFrame(() => {
-      inputRef.current?.focus();
-    });
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    search(query);
   };
-
-  if (!open) return null;
 
   return (
-    <div
-      dir="rtl"
-      className="
-        fixed inset-0 z-9999
-        flex flex-col
-        bg-white
-        md:hidden
-      "
-    >
-      <div
-        className="
-          flex h-16 shrink-0 items-center gap-2
-          border-b border-gray-100
-          bg-white px-3
-        "
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="بستن جستجو"
-          className="
-            flex h-10 w-10 shrink-0
-            items-center justify-center
-            rounded-full
-            text-gray-600
-            transition
-            hover:bg-gray-100
-            active:scale-95
-          "
-        >
-          <ArrowRight className="h-5 w-5" />
+    <div dir="rtl" className="fixed inset-0 z-100 overflow-y-auto bg-white md:hidden">
+      <div className="flex items-center gap-2 border-b border-pink-100 p-3">
+        <button type="button" onClick={onClose} aria-label="بازگشت" className="p-2 text-pink-800">
+          <ArrowRight size={22} />
         </button>
 
-        <form
-          onSubmit={handleSubmit}
-          className="relative min-w-0 flex-1"
-        >
-          <Search
-            className="
-              pointer-events-none
-              absolute right-3 top-1/2
-              h-5 w-5
-              -translate-y-1/2
-              text-gray-400
-            "
-          />
-
+        <form onSubmit={handleSubmit} className="flex flex-1 items-center gap-2 rounded-full bg-pink-50 px-4 py-2.5">
+          <Search size={18} className="shrink-0 text-pink-500" />
           <input
-            ref={inputRef}
+            autoFocus
             type="search"
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-            placeholder="جستجوی محصول..."
-            autoComplete="off"
-            aria-label="جستجوی محصول"
-            className="
-              h-11 w-full
-              rounded-full
-              border border-gray-200
-              bg-gray-50
-              px-11
-              text-right
-              text-sm
-              text-gray-700
-              outline-none
-              transition
-              placeholder:text-gray-400
-              focus:border-pink-400
-              focus:bg-white
-              focus:ring-4
-              focus:ring-pink-100
-              [&::-webkit-search-cancel-button]:appearance-none
-              [&::-webkit-search-decoration]:appearance-none
-            "
+            enterKeyHint="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="دنبال چه چیز کیوتی می‌گردی؟"
+            className="min-w-0 flex-1 bg-transparent text-base outline-none"
           />
-
-          {searchTerm && (
-            <button
-              type="button"
-              onClick={clearSearch}
-              aria-label="پاک کردن جستجو"
-              className="
-                absolute left-2 top-1/2
-                flex h-8 w-8
-                -translate-y-1/2
-                items-center justify-center
-                rounded-full
-                text-gray-400
-                transition
-                hover:bg-gray-200
-                hover:text-gray-600
-                active:scale-95
-              "
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
         </form>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-6">
-        <p className="mb-5 text-sm font-bold text-gray-800">
-          چه محصولی دنبالش هستید؟
-        </p>
+      <div className="p-4">
+        {history.length === 0 ? (
+          <p className="mt-10 text-center text-sm text-gray-400">هنوز چیزی جستجو نکردی 🎀</p>
+        ) : (
+          <>
+            <div className="mb-2 flex items-center justify-between">
+              <h2 className="text-sm font-bold text-gray-800">جستجوهای اخیر</h2>
+              <button type="button" onClick={() => saveHistory([])} className="text-xs text-pink-500">
+                پاک کردن همه
+              </button>
+            </div>
 
-        {!searchTerm && (
-          <div className="text-sm text-gray-400">
-            نام محصول مورد نظر خود را جستجو کنید.
-          </div>
-        )}
-
-        {searchTerm && (
-          <p className="text-sm text-gray-500">
-            برای مشاهده نتایج، جستجو را انجام دهید.
-          </p>
+            <ul>
+              {history.map((item) => (
+                <li key={item} className="flex items-center border-b border-pink-50">
+                  <button type="button" onClick={() => search(item)} className="flex flex-1 items-center gap-3 py-3 text-right text-sm text-gray-700">
+                    <Clock size={16} className="text-gray-400" />
+                    {item}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => saveHistory(history.filter((entry) => entry !== item))}
+                    aria-label={`حذف ${item}`}
+                    className="p-2 text-gray-400"
+                  >
+                    <X size={16} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </div>
     </div>
   );
 }
-

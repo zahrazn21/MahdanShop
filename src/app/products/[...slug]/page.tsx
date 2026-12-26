@@ -32,7 +32,7 @@ export default async function ProductsPage({ params }: PageProps) {
 
   if (slug.length === 0) {
     return (
-      <div className="space-y-12">
+        <div className="space-y-12 mx-auto max-w-6xl">
         <CategorySlider />
         <ProductSlider scope="all" />
       </div>
@@ -53,9 +53,9 @@ export default async function ProductsPage({ params }: PageProps) {
 
     if (isValidScope(value)) {
       return (
-        <div className="space-y-12">
+        <div className="space-y-12 mx-auto max-w-6xl">
           <CategorySlider />
-          <ProductSlider scope={value} />
+          <AllProducts scope={value} />
         </div>
       );
     }
