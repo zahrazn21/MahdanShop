@@ -9,9 +9,9 @@ export default function AuthLayout({
   return (
     <div
       className="
-        min-h-screen p-4 sm:p-8
-        flex items-center justify-center lg:justify-end
-        rounded-4xl border border-[#fdf5f9]
+        p-1 sm:p-8 md:-mb-4
+        flex items-center justify-center lg:justify-start 
+        border border-[#fdf5f9]
         shadow shadow-amber-50
         bg-none
         md:bg-[url('/images/bglogin.png')]
@@ -71,15 +71,14 @@ export default function AuthLayout({
               text-sm sm:text-base
             "
           >
-              <div
+            <div
               className="
                transition-all
                duration-400
                hover:drop-shadow-[4px_4px_6px_rgba(190,64,126,59%)]
                "
             >
-            ثبت‌نام
-
+              ثبت‌نام
             </div>
           </Link>
 
