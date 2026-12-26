@@ -16,7 +16,7 @@ export interface CartItemDisplay {
   brand?: string;
   quantity: number;
   stock?: number;
-
+  slug?: string | null;
   availabilityType: AvailabilityType;
   isAvailable: boolean;
   status: ProductStatus;
