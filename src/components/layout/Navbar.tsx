@@ -8,7 +8,6 @@ import { Bell, Handbag, Heart, Search, UserRound } from "lucide-react";
 
 import Menu from "./menu/Menu";
 import SearchBox from "./SearchBox";
-import SearchBoxMobile from "./SearchBoxMobile";
 import MobileSearchOverlay from "./MobileSearchOverlay";
 import { NotificationDropdown } from "./NotificationDropdown";
 import type { Notification } from "@/src/shared/types/notifications";
@@ -20,6 +19,12 @@ type User = {
 
 const iconButton =
   "relative flex h-11 w-11 items-center justify-center rounded-full transition duration-300 hover:bg-pink-100 hover:text-pink-500";
+
+const markAsRead = (id: Notification["id"]) =>
+  fetch(`/api/notifications/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+  });
 
 export default function Navbar() {
   const router = useRouter();
@@ -34,43 +39,28 @@ export default function Navbar() {
   const { itemCount } = useCartActions();
 
   useEffect(() => {
-    if (!notificationOpen) {
-      return;
-    }
+    if (!notificationOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
 
-      const clickedInsideDesktop =
-        desktopNotificationRef.current?.contains(target);
-      const clickedInsideMobile =
-        mobileNotificationRef.current?.contains(target);
-
-      if (!clickedInsideDesktop && !clickedInsideMobile) {
+      if (
+        !desktopNotificationRef.current?.contains(target) &&
+        !mobileNotificationRef.current?.contains(target)
+      ) {
         setNotificationOpen(false);
       }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [notificationOpen]);
+
   useEffect(() => {
     const loadUser = async () => {
       try {
-        const response = await fetch("/api/profile", {
-          cache: "no-store",
-        });
-
-        if (!response.ok) {
-          setUser(null);
-          return;
-        }
-
-        const data = await response.json();
-        setUser(data);
+        const response = await fetch("/api/profile", { cache: "no-store" });
+        setUser(response.ok ? await response.json() : null);
       } catch {
         setUser(null);
       }
@@ -78,7 +68,9 @@ export default function Navbar() {
 
     loadUser();
   }, []);
+
   useEffect(() => {
+    // دو مرز جدا تا هدر موقع اسکرول نلرزد
     const handleScroll = () => {
       const y = window.scrollY;
       setScrolled((prev) => (prev ? y > 20 : y > 90));
@@ -86,27 +78,15 @@ export default function Navbar() {
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const loadNotifications = useCallback(async () => {
-    if (!user) {
-      return;
-    }
+    if (!user) return;
 
     try {
-      const response = await fetch("/api/notifications", {
-        method: "GET",
-        cache: "no-store",
-        headers: {
-          "Cache-Control": "no-cache",
-        },
-      });
-
-      if (!response.ok) {
-        return;
-      }
+      const response = await fetch("/api/notifications", { cache: "no-store" });
+      if (!response.ok) return;
 
       const data = await response.json();
       setNotifications(data.notifications ?? []);
@@ -116,30 +96,20 @@ export default function Navbar() {
   }, [user]);
 
   useEffect(() => {
-    if (!user) {
-      return;
-    }
+    if (!user) return;
 
-    const timeout = window.setTimeout(() => {
-      loadNotifications();
-    }, 0);
-
-    const interval = window.setInterval(() => {
-      loadNotifications();
-    }, 15000);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        loadNotifications();
-      }
+    const timeout = window.setTimeout(loadNotifications, 0);
+    const interval = window.setInterval(loadNotifications, 15000);
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") loadNotifications();
     };
 
-    document.addEventListener("visibilitychange", handleVisibilityChange);
+    document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
-      window.clearInterval(interval);
       window.clearTimeout(timeout);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [user, loadNotifications]);
 
@@ -149,34 +119,23 @@ export default function Navbar() {
       : user.username
     : "";
 
-  const openMobileSearch = () => setMobileSearchOpen(true);
-  const closeMobileSearch = () => setMobileSearchOpen(false);
-
   const toggleNotifications = () => {
+    if (!notificationOpen) loadNotifications();
     setNotificationOpen((prev) => !prev);
-
-    if (!notificationOpen) {
-      loadNotifications();
-    }
   };
 
   const handleNotificationClick = async (notification: Notification) => {
     try {
-      const response = await fetch(
-        `/api/notifications/${encodeURIComponent(notification.id)}`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-        },
-      );
+      const response = await markAsRead(notification.id);
 
-      if (response.ok) {
-        setNotifications((current) =>
-          current.filter((item) => item.id !== notification.id),
-        );
-      } else {
+      if (!response.ok) {
         await loadNotifications();
+        return;
       }
+
+      setNotifications((current) =>
+        current.filter((item) => item.id !== notification.id),
+      );
     } catch (error) {
       console.error("Mark notification as read error:", error);
       await loadNotifications();
@@ -184,24 +143,16 @@ export default function Navbar() {
   };
 
   const handleViewAllNotifications = async () => {
-    const unreadNotifications = notifications;
-
     try {
       const results = await Promise.all(
-        unreadNotifications.map((notification) =>
-          fetch(`/api/notifications/${encodeURIComponent(notification.id)}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-          }),
-        ),
+        notifications.map((notification) => markAsRead(notification.id)),
       );
 
-      const failed = results.some((response) => !response.ok);
-
-      if (failed) {
+      if (results.some((response) => !response.ok)) {
         await loadNotifications();
         return;
       }
+
       setNotifications([]);
       setNotificationOpen(false);
     } catch (error) {
@@ -211,179 +162,114 @@ export default function Navbar() {
       router.push("/profile/shipping-debts");
     }
   };
-  const handleScroll = () => {
-    setScrolled((prev) => (prev ? window.scrollY > 20 : window.scrollY > 90));
-  };
+
+  const dropdown = notificationOpen && (
+    <NotificationDropdown
+      notifications={notifications}
+      open={notificationOpen}
+      onClose={() => setNotificationOpen(false)}
+      onNotificationClick={handleNotificationClick}
+      onViewAll={handleViewAllNotifications}
+    />
+  );
+
   return (
-    <div className="mb-5 w-full sticky top-0 z-50 md:mb-2  md:w-auto">
+    <header className="sticky top-0 z-40 mb-5 w-full md:mb-2">
       <nav
         dir="rtl"
         className={`relative transition-all duration-300 ${
           scrolled
-            ? "md:bg-white/80 md:shadow-md md:shadow-pink-200/50 md:backdrop-blur-md"
-            : "md:bg-white"
+            ? "bg-white shadow-sm md:bg-white/80 md:shadow-md md:shadow-pink-200/50 md:backdrop-blur-md"
+            : "bg-white"
         }`}
       >
-        <div
-          className={`flex items-center justify-between transition-all duration-300 md:my-0 md:w-full md:gap-3 md:px-6 xl:gap-6 xl:px-10 `}
-        >
-          {" "}
-          <Link
-            href="/"
-            className="hidden shrink-0 transition duration-300 hover:-rotate-6 md:block"
-          >
+        {/* موبایل */}
+        <div className="flex items-center justify-between px-3 py-2 md:hidden">
+          <Link href="/" className="flex items-center gap-1">
+            <Image src="/images/logo-girl2.webp" alt="" width={300} height={400} className="h-11 w-auto" />
+            <span dir="ltr" className="text-sm font-black text-[#6b2d45]">
+              Mahdan Shop
+            </span>
+          </Link>
+
+          <div dir="ltr" className="flex items-center text-pink-800">
+            <div ref={mobileNotificationRef} className="relative">
+              <button type="button" onClick={toggleNotifications} aria-label="اعلان‌ها" className="relative p-2">
+                <Bell size={20} />
+                {notifications.length > 0 && <Badge count={notifications.length} />}
+              </button>
+              {dropdown}
+            </div>
+            <button type="button" onClick={() => setMobileSearchOpen(true)} aria-label="جستجو" className="p-2">
+              <Search size={20} />
+            </button>
+          </div>
+        </div>
+
+        {/* تبلت و دسکتاپ */}
+        <div className="hidden items-center justify-between gap-3 px-6 md:flex xl:gap-6 xl:px-10">
+          <Link href="/" className="shrink-0 transition duration-300 hover:-rotate-6">
             <Image
               src="/images/logo-girl2.webp"
               alt="Mahdan Shop"
               width={400}
               height={300}
               priority
-              className={`h-20 w-auto transition-transform duration-300 ${scrolled ? "scale-75" : "scale-100"}`}
+              className={`h-20 w-auto transition-transform duration-300 ${scrolled ? "scale-75" : ""}`}
             />
           </Link>
+
           <div className="hidden shrink-0 lg:block">
             <Menu />
           </div>
-          <div className="hidden min-w-0 flex-1 justify-end md:flex">
+
+          <div className="flex min-w-0 flex-1 justify-end">
             <div className="w-full max-w-74">
               <SearchBox />
             </div>
           </div>
-          <div className="relative w-full bg-white px-3 py-2 md:hidden">
-            {" "}
-            <div className="flex items-center justify-between">
-              <Link href="/" className="flex items-center gap-1">
-                <Image
-                  src="/images/logo-girl2.webp"
-                  alt=""
-                  width={300}
-                  height={400}
-                  className="h-11 w-auto"
-                />
-                <span dir="ltr" className="text-sm font-black text-[#6b2d45]">
-                  Mahdan Shop
-                </span>
-              </Link>
 
-              <div dir="ltr" className="flex items-center text-pink-800">
-                {/* <Link href="/profile" aria-label="حساب کاربری" className="p-2">
-                  <UserRound size={20} />
-                </Link>
-                <Link
-                  href="/favorites"
-                  aria-label="علاقه‌مندی‌ها"
-                  className="p-2"
-                >
-                  <Heart size={20} />
-                </Link>
-                <Link
-                  href="/cart"
-                  aria-label="سبد خرید"
-                  className="relative p-2"
-                >
-                  <Handbag size={20} />
-                  {itemCount > 0 && <CartBadge count={itemCount} />}
-                </Link> */}
-                <div ref={mobileNotificationRef} className="relative">
-                  <button
-                    type="button"
-                    onClick={toggleNotifications}
-                    aria-label="اعلان‌ها"
-                    className="p-2"
-                  >
-                    <Bell size={20} />
-                  </button>
-                  {notificationOpen && (
-                    <NotificationDropdown
-                      notifications={notifications}
-                      open={notificationOpen}
-                      onClose={() => setNotificationOpen(false)}
-                      onNotificationClick={handleNotificationClick}
-                      onViewAll={handleViewAllNotifications}
-                    />
-                  )}
-                </div>
-                <button
-                  type="button"
-                  onClick={openMobileSearch}
-                  aria-label="جستجو"
-                  className="p-2"
-                >
-                  <Search size={20} />
-                </button>
-              </div>
-            </div>
-            <div
-              aria-hidden
-              className={`pointer-events-none absolute inset-x-0 top-full h-4 bg-[radial-gradient(15px_100%_at_50%_0,white_96%,transparent_100%)] bg-repeat-x drop-shadow-[0_2px_1px_rgba(244,114,182,0.3)] transition-[background-size] duration-700 ease-in-out ${
-                scrolled ? "bg-size-[29px_0px]" : "bg-size-[29px_16px]"
-              }`}
-            />
-          </div>
-          <div
-            dir="ltr"
-            className="hidden shrink-0 items-center gap-2 text-pink-800 md:flex"
-          >
+          <div dir="ltr" className="flex shrink-0 items-center gap-2 text-pink-800">
             <Link
               href="/profile"
               aria-label="حساب کاربری"
               className="flex h-11 items-center gap-2 rounded-full border border-pink-200 bg-pink-50 px-3 transition hover:border-pink-400"
             >
               <UserRound className="h-6 w-6" />
-              {username && (
-                <span className="text-sm font-bold">{username}</span>
-              )}
+              {username && <span className="text-sm font-bold">{username}</span>}
             </Link>
 
-            <Link
-              href="/favorites"
-              aria-label="علاقه‌مندی‌ها"
-              className={iconButton}
-            >
+            <Link href="/favorites" aria-label="علاقه‌مندی‌ها" className={iconButton}>
               <Heart className="h-6 w-6" />
             </Link>
 
-            <Link
-              href="/cart"
-              className={iconButton}
-              aria-label={`سبد خرید${itemCount > 0 ? `، ${itemCount} کالا` : ""}`}
-            >
+            <Link href="/cart" aria-label="سبد خرید" className={iconButton}>
               <Handbag className="h-6 w-6" />
-
-              {itemCount > 0 && <CartBadge count={itemCount} />}
+              {itemCount > 0 && <Badge count={itemCount} />}
             </Link>
 
             <div ref={desktopNotificationRef} className="relative">
-              <button
-                type="button"
-                onClick={toggleNotifications}
-                aria-label="اعلان‌ها"
-                className={iconButton}
-              >
+              <button type="button" onClick={toggleNotifications} aria-label="اعلان‌ها" className={iconButton}>
                 <Bell className="h-6 w-6" />
-
-                {notifications.length > 0 && (
-                  <NotificationBadge count={notifications.length} />
-                )}
+                {notifications.length > 0 && <Badge count={notifications.length} />}
               </button>
-
-              {notificationOpen && (
-                <NotificationDropdown
-                  notifications={notifications}
-                  open={notificationOpen}
-                  onClose={() => setNotificationOpen(false)}
-                  onNotificationClick={handleNotificationClick}
-                  onViewAll={handleViewAllNotifications}
-                />
-              )}
+              {dropdown}
             </div>
           </div>
         </div>
-        <div className="hidden md:block lg:hidden">
-          <div className="relative mx-auto flex max-w-6xl justify-center px-4 py-1">
-            <Menu />
-          </div>
+
+        <div className="hidden justify-center px-4 py-1 md:flex lg:hidden">
+          <Menu />
         </div>
+
+        {/* لبه‌ی ابری موبایل */}
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 top-full h-4 bg-[radial-gradient(15px_100%_at_50%_0,white_96%,transparent_100%)] bg-repeat-x drop-shadow-[0_2px_1px_rgba(244,114,182,0.3)] transition-[background-size] duration-700 ease-in-out md:hidden ${
+            scrolled ? "bg-size-[29px_0px]" : "bg-size-[29px_16px]"
+          }`}
+        />
+        {/* لبه‌ی ابری دسکتاپ */}
         <div
           aria-hidden
           className={`pointer-events-none absolute inset-x-0 top-full hidden h-6 bg-[radial-gradient(23px_100%_at_50%_0,white_96%,transparent_100%)] bg-repeat-x drop-shadow-[0_2px_1px_rgba(244,114,182,0.3)] transition-[background-size] duration-700 ease-in-out md:block ${
@@ -394,47 +280,15 @@ export default function Navbar() {
 
       <MobileSearchOverlay
         open={mobileSearchOpen}
-        onClose={closeMobileSearch}
+        onClose={() => setMobileSearchOpen(false)}
       />
-    </div>
+    </header>
   );
 }
 
-function NotificationBadge({
-  count,
-  mobile = false,
-}: {
-  count: number;
-  mobile?: boolean;
-}) {
+function Badge({ count }: { count: number }) {
   return (
-    <span
-      className={
-        mobile
-          ? "absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white"
-          : "absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white"
-      }
-    >
-      {count > 9 ? "9+" : count}
-    </span>
-  );
-}
-
-function CartBadge({ count }: { count: number }) {
-  return (
-    <span
-      className="
-        absolute -right-2 -top-2
-        flex h-5 min-w-5
-        items-center justify-center
-        rounded-full
-        bg-red-500
-        px-1
-        text-[10px]
-        font-bold
-        text-white
-      "
-    >
+    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
       {count > 99 ? "99+" : count}
     </span>
   );
