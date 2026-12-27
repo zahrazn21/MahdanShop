@@ -193,6 +193,13 @@ export default function Navbar() {
           </Link>
 
           <div dir="ltr" className="flex items-center text-pink-800">
+            <Link
+  href={user ? "/profile" : "/login"}
+  className="mr-1 flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-50 px-2.5 py-1.5 text-xs font-bold"
+>
+  <UserRound size={16} />
+  <span dir="auto">{user ? username || "حساب من" : "ورود"}</span>
+</Link>
             <div ref={mobileNotificationRef} className="relative">
               <button type="button" onClick={toggleNotifications} aria-label="اعلان‌ها" className="relative p-2">
                 <Bell size={20} />
