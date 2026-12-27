@@ -174,7 +174,7 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 mb-5 w-full md:mb-2">
+    <header className="sticky top-0 z-60 mb-5 w-full md:mb-2">
       <nav
         dir="rtl"
         className={`relative transition-all duration-300 ${
@@ -183,10 +183,15 @@ export default function Navbar() {
             : "bg-white"
         }`}
       >
-        {/* موبایل */}
         <div className="flex items-center justify-between px-3 py-2 md:hidden">
           <Link href="/" className="flex items-center gap-1">
-            <Image src="/images/logo-girl2.webp" alt="" width={300} height={400} className="h-11 w-auto" />
+            <Image
+              src="/images/logo-girl2.webp"
+              alt=""
+              width={300}
+              height={400}
+              className="h-11 w-auto"
+            />
             <span dir="ltr" className="text-sm font-black text-[#6b2d45]">
               Mahdan Shop
             </span>
@@ -194,28 +199,42 @@ export default function Navbar() {
 
           <div dir="ltr" className="flex items-center text-pink-800">
             <Link
-  href={user ? "/profile" : "/login"}
-  className="mr-1 flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-50 px-2.5 py-1.5 text-xs font-bold"
->
-  <UserRound size={16} />
-  <span dir="auto">{user ? username || "حساب من" : "ورود"}</span>
-</Link>
+              href={user ? "/profile" : "/login"}
+              className="mr-1 flex items-center gap-1.5 rounded-full border border-pink-200 bg-pink-50 px-2.5 py-1.5 text-xs font-bold"
+            >
+              <UserRound size={16} />
+              <span dir="auto">{user ? username || "حساب من" : "ورود"}</span>
+            </Link>
             <div ref={mobileNotificationRef} className="relative">
-              <button type="button" onClick={toggleNotifications} aria-label="اعلان‌ها" className="relative p-2">
+              <button
+                type="button"
+                onClick={toggleNotifications}
+                aria-label="اعلان‌ها"
+                className="relative p-2"
+              >
                 <Bell size={20} />
-                {notifications.length > 0 && <Badge count={notifications.length} />}
+                {notifications.length > 0 && (
+                  <Badge count={notifications.length} />
+                )}
               </button>
               {dropdown}
             </div>
-            <button type="button" onClick={() => setMobileSearchOpen(true)} aria-label="جستجو" className="p-2">
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen(true)}
+              aria-label="جستجو"
+              className="p-2"
+            >
               <Search size={20} />
             </button>
           </div>
         </div>
 
-        {/* تبلت و دسکتاپ */}
         <div className="hidden items-center justify-between gap-3 px-6 md:flex xl:gap-6 xl:px-10">
-          <Link href="/" className="shrink-0 transition duration-300 hover:-rotate-6">
+          <Link
+            href="/"
+            className="shrink-0 transition duration-300 hover:-rotate-6"
+          >
             <Image
               src="/images/logo-girl2.webp"
               alt="Mahdan Shop"
@@ -236,17 +255,26 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div dir="ltr" className="flex shrink-0 items-center gap-2 text-pink-800">
+          <div
+            dir="ltr"
+            className="flex shrink-0 items-center gap-2 text-pink-800"
+          >
             <Link
               href="/profile"
               aria-label="حساب کاربری"
               className="flex h-11 items-center gap-2 rounded-full border border-pink-200 bg-pink-50 px-3 transition hover:border-pink-400"
             >
               <UserRound className="h-6 w-6" />
-              {username && <span className="text-sm font-bold">{username}</span>}
+              {username && (
+                <span className="text-sm font-bold">{username}</span>
+              )}
             </Link>
 
-            <Link href="/favorites" aria-label="علاقه‌مندی‌ها" className={iconButton}>
+            <Link
+              href="/favorites"
+              aria-label="علاقه‌مندی‌ها"
+              className={iconButton}
+            >
               <Heart className="h-6 w-6" />
             </Link>
 
@@ -256,9 +284,16 @@ export default function Navbar() {
             </Link>
 
             <div ref={desktopNotificationRef} className="relative">
-              <button type="button" onClick={toggleNotifications} aria-label="اعلان‌ها" className={iconButton}>
+              <button
+                type="button"
+                onClick={toggleNotifications}
+                aria-label="اعلان‌ها"
+                className={iconButton}
+              >
                 <Bell className="h-6 w-6" />
-                {notifications.length > 0 && <Badge count={notifications.length} />}
+                {notifications.length > 0 && (
+                  <Badge count={notifications.length} />
+                )}
               </button>
               {dropdown}
             </div>
@@ -269,14 +304,12 @@ export default function Navbar() {
           <Menu />
         </div>
 
-        {/* لبه‌ی ابری موبایل */}
         <div
           aria-hidden
           className={`pointer-events-none absolute inset-x-0 top-full h-4 bg-[radial-gradient(15px_100%_at_50%_0,white_96%,transparent_100%)] bg-repeat-x drop-shadow-[0_2px_1px_rgba(244,114,182,0.3)] transition-[background-size] duration-700 ease-in-out md:hidden ${
             scrolled ? "bg-size-[29px_0px]" : "bg-size-[29px_16px]"
           }`}
         />
-        {/* لبه‌ی ابری دسکتاپ */}
         <div
           aria-hidden
           className={`pointer-events-none absolute inset-x-0 top-full hidden h-6 bg-[radial-gradient(23px_100%_at_50%_0,white_96%,transparent_100%)] bg-repeat-x drop-shadow-[0_2px_1px_rgba(244,114,182,0.3)] transition-[background-size] duration-700 ease-in-out md:block ${

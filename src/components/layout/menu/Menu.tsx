@@ -142,8 +142,7 @@ function MegaMenu({
       <div className="flex items-stretch gap-3 rounded-4xl border border-[#f0d6dc] bg-pink-50 p-3 shadow-xl shadow-pink-300/40">
         <PromoBanner
           href="/products?scope=imported"
-          image="/images/Global Imports Banner.png"
-          // title="محصولات وارداتی"
+          image="/images/Global Imports Banner.webp"
           bgPosition="bg-bottom"
           onNavigate={onNavigate}
         />
@@ -196,8 +195,7 @@ function MegaMenu({
 
         <PromoBanner
           href="/products?scope=domestic"
-          image="/images/Iranian Stock Delivery Scene.png"
-          // title="موجود در ایران"
+          image="/images/Iranian Stock Delivery Scene.webp"
           bgPosition="bg-right"
           onNavigate={onNavigate}
         />

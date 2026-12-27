@@ -46,9 +46,6 @@ export default function FavoritesGrid({ initialItems }: { initialItems: Favorite
     return <EmptyState />;
   }
   
-
-
-
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
       {items.map((item) => {
@@ -133,7 +130,7 @@ function EmptyState() {
 
       <Link
         href="/products"
-        className="rounded-full bg-blossom-500 px-6 py-2.5 text-sm font-medium text-white shadow-[0_6px_18px_rgba(233,64,127,0.35)] transition-transform hover:scale-105 active:scale-95"
+        className="rounded-full bg-blossom-500 px-6 py-2.5 text-sm font-medium text-pink-950 shadow-[0_6px_18px_rgba(233,64,127,0.35)] transition-transform hover:scale-105 active:scale-95"
       >
         رفتن به فروشگاه
       </Link>

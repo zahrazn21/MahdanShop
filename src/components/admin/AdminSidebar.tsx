@@ -79,7 +79,7 @@ export default function AdminSidebar() {
       )}
 
       <aside
-        className={`fixed right-0 top-0 z-50 flex h-dvh w-72 max-w-[85vw] shrink-0 flex-col border-l border-gray-200 bg-white shadow-xl transition-all duration-300 lg:sticky lg:visible lg:translate-x-0 lg:shadow-sm ${
+        className={`fixed right-0 top-25 md:top-20 z-50 flex h-dvh w-72 max-w-[85vw] shrink-0 flex-col border-l border-gray-200 bg-white shadow-xl transition-all duration-300 lg:sticky lg:visible lg:translate-x-0 lg:shadow-sm ${
           mobileOpen ? "visible translate-x-0" : "invisible translate-x-full"
         } ${collapsed ? "lg:w-20" : "lg:w-64"}`}
       >
